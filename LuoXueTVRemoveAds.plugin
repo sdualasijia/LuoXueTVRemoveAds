@@ -1,0 +1,20 @@
+#!name=洛雪TV去欧易广告
+#!desc=屏蔽洛雪TV首页与影片详情页的欧易横幅/竖版广告；可选一并屏蔽每日"注册欧易"公告弹窗（默认保留，内含发布页地址）。基于 2026-12-08 抓包适配。
+#!author=sdualasijia
+#!openUrl=https://github.com/sdualasijia/LuoXueTVRemoveAds
+#!tag=去广告,洛雪TV
+#!system=iOS
+
+[Argument]
+block_announcement = switch,false,tag=同时屏蔽公告弹窗,desc=每日公告为欧易注册劝导，含发布页 Lx1.LoL；开启后不再弹出
+
+[URL Rewrite]
+# 兜底：广告位关闭后正常不会再请求广告图片
+^https:\/\/tv\.lxyy\.club\/images\/ads\/ reject-img
+
+[Script]
+http-response ^https:\/\/tv\.lxyy\.club\/api\/ads\.php script-path=https://raw.githubusercontent.com/sdualasijia/LuoXueTVRemoveAds/2c6a6d3ea8ee42313fb2caac14e79f02ac83b193/LuoXueTVRemoveAds.js,requires-body=true,timeout=10,tag=洛雪TV欧易广告屏蔽,enable=true
+http-response ^https:\/\/tv\.lxyy\.club\/api\/announcement\.php script-path=https://raw.githubusercontent.com/sdualasijia/LuoXueTVRemoveAds/2c6a6d3ea8ee42313fb2caac14e79f02ac83b193/LuoXueTVRemoveAds.js,requires-body=true,timeout=10,argument=block_announcement={block_announcement},tag=洛雪TV公告弹窗屏蔽,enable=true
+
+[MITM]
+hostname = tv.lxyy.club
