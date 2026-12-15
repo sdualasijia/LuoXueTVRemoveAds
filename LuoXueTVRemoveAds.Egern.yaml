@@ -1,0 +1,37 @@
+name: 洛雪TV去欧易广告
+description: 屏蔽洛雪TV首页、详情页、播放页的欧易（OKX）横幅/竖版广告；可选屏蔽每日"注册欧易"公告弹窗（默认保留，模块参数 block_announcement 切换）。与 Loon 插件、Chrome 油猴脚本同源逻辑，基于 2026-12-08 抓包与站点前端代码适配。
+author: sdualasijia
+homepage: https://github.com/sdualasijia/LuoXueTVRemoveAds
+
+compat_arguments:
+  block_announcement: false
+compat_arguments_desc: |
+  1️⃣ block_announcement
+
+  是否屏蔽每日"注册欧易"公告弹窗。公告内含发布页地址 Lx1.LoL，默认 false 保留；改为 true 后不再弹出。
+
+url_rewrites:
+  # 兜底：广告位关闭后正常不会再请求广告图片；返回空对象使图片解码失败，站点自行隐藏广告位
+  - match: ^https:\/\/tv\.lxyy\.club\/images\/ads\/
+    location: http://reject-dict/
+
+scriptings:
+  - http_response:
+      name: 洛雪TV欧易广告屏蔽
+      match: ^https:\/\/tv\.lxyy\.club\/api\/ads\.php
+      script_url: https://raw.githubusercontent.com/sdualasijia/LuoXueTVRemoveAds/2c6a6d3ea8ee42313fb2caac14e79f02ac83b193/LuoXueTVRemoveAds.js
+      body_required: true
+      timeout: 10
+  - http_response:
+      name: 洛雪TV公告弹窗屏蔽
+      match: ^https:\/\/tv\.lxyy\.club\/api\/announcement\.php
+      script_url: https://raw.githubusercontent.com/sdualasijia/LuoXueTVRemoveAds/2c6a6d3ea8ee42313fb2caac14e79f02ac83b193/LuoXueTVRemoveAds.js
+      body_required: true
+      timeout: 10
+      arguments:
+        _compat.$argument: "block_announcement={{{block_announcement}}}"
+
+mitm:
+  hostnames:
+    includes:
+      - tv.lxyy.club
