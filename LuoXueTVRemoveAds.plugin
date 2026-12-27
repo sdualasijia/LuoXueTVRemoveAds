@@ -1,12 +1,12 @@
 #!name=洛雪TV去欧易广告
-#!desc=屏蔽洛雪TV首页与影片详情页的欧易横幅/竖版广告；可选一并屏蔽每日"注册欧易"公告弹窗（默认保留，内含发布页地址）。基于 2026-12-08 抓包适配。
+#!desc=屏蔽洛雪TV首页与影片详情页的欧易横幅/竖版广告；一并屏蔽每日"注册欧易"公告弹窗（默认开启屏蔽，公告内含发布页地址）。基于 2026-12-08 抓包适配。
 #!author=sdualasijia
 #!openUrl=https://github.com/sdualasijia/LuoXueTVRemoveAds
 #!tag=去广告,洛雪TV
 #!system=iOS
 
 [Argument]
-block_announcement = switch,false,tag=同时屏蔽公告弹窗,desc=每日公告为欧易注册劝导，含发布页 Lx1.LoL；开启后不再弹出
+block_announcement = switch,true,tag=同时屏蔽公告弹窗,desc=每日公告为欧易注册劝导，含发布页 Lx1.LoL；开启后不再弹出
 
 [URL Rewrite]
 # 兜底：广告位关闭后正常不会再请求广告图片
